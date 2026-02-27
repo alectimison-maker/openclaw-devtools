@@ -1,0 +1,4 @@
+Goal: Draft a release note for an AI feature.
+Constraints: avoid overclaiming, mention known limitations.
+Output: Markdown with title, bullet highlights, and risk notes.
+Steps: gather facts, draft, then self-check.

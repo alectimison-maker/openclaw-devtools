@@ -1,0 +1,29 @@
+name: prompt-lint
+
+on:
+  push:
+    paths:
+      - 'prompt-lint.js'
+      - 'prompt-lint-config.json'
+      - 'prompts/**'
+      - '.github/workflows/prompt-lint.yml'
+  pull_request:
+    paths:
+      - 'prompt-lint.js'
+      - 'prompt-lint-config.json'
+      - 'prompts/**'
+
+jobs:
+  lint-prompts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run prompt lint checks
+        working-directory: projects/dyad-microkit
+        run: |
+          node prompt-lint.js prompts/example.txt
+          node prompt-lint.js prompts/good-example-en.txt
+          npm run check:exit-codes

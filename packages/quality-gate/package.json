@@ -1,0 +1,21 @@
+{
+  "name": "dyad-microkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tiny prompt lint helper for agent workflow quality",
+  "scripts": {
+    "lint:prompt": "node prompt-lint.js prompts/example.txt",
+    "lint:prompt:bad": "node prompt-lint.js prompts/bad-example.txt --json",
+    "lint:prompt:scaffold": "node prompt-lint.js prompts/bad-example.txt --scaffold",
+    "lint:all": "bash scripts/lint-all.sh",
+    "check:exit-codes": "bash scripts/check-exit-codes.sh",
+    "report:bad": "node prompt-lint.js prompts/bad-example.txt --json > /tmp/prompt-bad.json || true && node scripts/report-from-json.js /tmp/prompt-bad.json",
+    "report:bad:md": "node prompt-lint.js prompts/bad-example.txt --json > /tmp/prompt-bad.json || true && node scripts/report-from-json.js /tmp/prompt-bad.json --md",
+    "report:bad:summary": "node prompt-lint.js prompts/bad-example.txt --json > /tmp/prompt-bad.json || true && node scripts/report-from-json.js /tmp/prompt-bad.json --summary-only",
+    "report:all": "bash scripts/report-all.sh",
+    "report:all:clean": "bash scripts/report-all.sh /tmp/prompt-report-clean.md prompts/clean",
+    "gate:publish": "bash scripts/gate-before-publish.sh",
+    "gate:publish:all": "bash scripts/gate-before-publish.sh prompts"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+{
+  "requiredSections": ["目标", "约束", "输出"],
+  "allowEnglishKeywords": true,
+  "failOnHigh": true
+}
